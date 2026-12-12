@@ -22,9 +22,11 @@ from app.config import Settings, get_settings
 API_ROUTER_MODULES: tuple[str, ...] = (
     "app.api.admin_auth",
     "app.api.admin_api_keys",
+    "app.api.admin_applications",
     "app.api.admin_policies",
     "app.api.admin_allowlists",
     "app.api.v1_mask",
+    "app.api.v1_privacy",
     "app.api.admin_sandbox",
     "app.api.admin_metrics",
     "app.api.v1_jobs",

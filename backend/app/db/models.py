@@ -352,3 +352,47 @@ class ApiUsageHourly(Base):
         onupdate=utcnow,
         server_default=func.now(),
     )
+
+class Application(Base):
+    __tablename__ = "ds_application"
+    __table_args__ = (Index("idx_ds_app_key", "api_key_id", "is_deleted"),)
+
+    id: Mapped[int] = mapped_column(BigIntPK, primary_key=True, autoincrement=True)
+    name: Mapped[str] = mapped_column(String(128), nullable=False)
+    preset: Mapped[str] = mapped_column(String(24), nullable=False)
+    api_key_id: Mapped[int] = mapped_column(BigIntFK, nullable=False)
+    enabled: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
+    version: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
+    is_deleted: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    create_time: Mapped[datetime] = mapped_column(DateTime, nullable=False, default=utcnow, server_default=func.now())
+    update_time: Mapped[datetime] = mapped_column(DateTime, nullable=False, default=utcnow, onupdate=utcnow, server_default=func.now())
+
+
+class ApplicationVersion(Base):
+    __tablename__ = "ds_application_version"
+    __table_args__ = (UniqueConstraint("app_id", "version", name="uk_ds_app_version"),)
+
+    id: Mapped[int] = mapped_column(BigIntPK, primary_key=True, autoincrement=True)
+    app_id: Mapped[int] = mapped_column(BigIntFK, nullable=False)
+    version: Mapped[int] = mapped_column(Integer, nullable=False)
+    policy_code: Mapped[str] = mapped_column(String(64), nullable=False)
+    policy_version: Mapped[int] = mapped_column(Integer, nullable=False)
+    revoked: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    create_time: Mapped[datetime] = mapped_column(DateTime, nullable=False, default=utcnow, server_default=func.now())
+
+
+class ApplicationUsage(Base):
+    __tablename__ = "ds_application_usage"
+    __table_args__ = (UniqueConstraint("app_id", "operation_id", name="uk_ds_app_usage_op"),)
+
+    id: Mapped[int] = mapped_column(BigIntPK, primary_key=True, autoincrement=True)
+    app_id: Mapped[int] = mapped_column(BigIntFK, nullable=False)
+    operation_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    version: Mapped[int] = mapped_column(Integer, nullable=False)
+    purpose: Mapped[str] = mapped_column(String(16), nullable=False)
+    checked: Mapped[int] = mapped_column(BigInteger, nullable=False, default=0, server_default="0")
+    changed: Mapped[int] = mapped_column(BigInteger, nullable=False, default=0, server_default="0")
+    replacements: Mapped[int] = mapped_column(BigInteger, nullable=False, default=0, server_default="0")
+    failed: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    imported: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    create_time: Mapped[datetime] = mapped_column(DateTime, nullable=False, default=utcnow, server_default=func.now())
