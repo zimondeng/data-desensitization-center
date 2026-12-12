@@ -1035,6 +1035,10 @@ def test_full_seven_table_zero_plaintext_audit_after_sync_mask_and_sandbox(
         "ds_datasource_conn",
         "ds_batch_job",
         "ds_api_usage_hourly",
+        "ds_application",
+        "ds_application_version",
+        "ds_application_usage",
+        "ds_privacy_delivery",
     }
 
     with app.state.db_engine.connect() as conn:
